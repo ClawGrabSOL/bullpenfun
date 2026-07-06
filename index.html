@@ -1,0 +1,2056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bullpen.fun - Launch Meme Coins Instantly</title>
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.1.0/dist/lightweight-charts.standalone.production.min.js"></script>
+    <style>
+        :root {
+            --green-primary: #22C55E;
+            --green-light: #4ADE80;
+            --green-dark: #16A34A;
+            --green-glow: rgba(34, 197, 94, 0.3);
+            --red: #EF4444;
+            --red-dark: #DC2626;
+            --bg-dark: #0a0a0a;
+            --bg-card: #141414;
+            --bg-card-hover: #1a1a1a;
+            --bg-input: #0d0d0d;
+            --border-color: #262626;
+            --text-primary: #ffffff;
+            --text-secondary: #a3a3a3;
+            --text-muted: #737373;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse 80% 50% at 50% -20%, var(--green-glow), transparent),
+                radial-gradient(ellipse 60% 40% at 100% 0%, rgba(34, 197, 94, 0.15), transparent),
+                radial-gradient(ellipse 60% 40% at 0% 100%, rgba(34, 197, 94, 0.1), transparent);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .container-wide {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--border-color);
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 22px;
+            font-weight: 800;
+            text-decoration: none;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+
+        .logo img {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+        }
+
+        .logo span {
+            background: linear-gradient(135deg, var(--green-primary), var(--green-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-center {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 6px;
+        }
+
+        .nav-tab {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            background: none;
+        }
+
+        .nav-tab:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-tab.active {
+            background: var(--green-primary);
+            color: white;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 10px 16px;
+            width: 280px;
+        }
+
+        .search-bar input {
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 14px;
+            width: 100%;
+            outline: none;
+        }
+
+        .search-bar input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--green-primary), var(--green-dark));
+            color: white;
+            box-shadow: 0 0 20px var(--green-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px var(--green-glow);
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--green-primary);
+        }
+
+        .btn-buy {
+            background: var(--green-primary);
+            color: white;
+        }
+
+        .btn-sell {
+            background: var(--red);
+            color: white;
+        }
+
+        .wallet-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .wallet-btn .avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--green-primary), var(--green-dark));
+        }
+
+        /* Main Layout */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 24px;
+            padding: 24px;
+            min-height: calc(100vh - 70px);
+        }
+
+        @media (max-width: 1200px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Left Panel - Chart & Token Info */
+        .left-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Token Header */
+        .token-header-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+        }
+
+        .token-header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .token-avatar-lg {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--green-primary), var(--green-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        .token-title h1 {
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .token-title .ticker {
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .token-title .badges {
+            display: flex;
+            gap: 6px;
+        }
+
+        .badge {
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge-king {
+            background: rgba(234, 179, 8, 0.2);
+            color: #EAB308;
+        }
+
+        .badge-new {
+            background: rgba(34, 197, 94, 0.2);
+            color: var(--green-primary);
+        }
+
+        .token-meta {
+            display: flex;
+            gap: 16px;
+            margin-top: 6px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .token-meta span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .token-header-right {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .price-display {
+            text-align: right;
+        }
+
+        .price-display .price {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .price-display .change {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .change.up { color: var(--green-primary); }
+        .change.down { color: var(--red); }
+
+        .token-socials {
+            display: flex;
+            gap: 8px;
+        }
+
+        .social-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 16px;
+        }
+
+        .social-btn:hover {
+            border-color: var(--green-primary);
+            color: var(--green-primary);
+        }
+
+        /* Chart Container */
+        .chart-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .chart-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .chart-tabs {
+            display: flex;
+            gap: 4px;
+        }
+
+        .chart-tab {
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s;
+            background: none;
+            border: none;
+        }
+
+        .chart-tab:hover {
+            color: var(--text-primary);
+        }
+
+        .chart-tab.active {
+            background: var(--bg-dark);
+            color: var(--text-primary);
+        }
+
+        .chart-timeframes {
+            display: flex;
+            gap: 4px;
+        }
+
+        .timeframe-btn {
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-muted);
+            cursor: pointer;
+            background: none;
+            border: none;
+            transition: all 0.2s;
+        }
+
+        .timeframe-btn:hover, .timeframe-btn.active {
+            background: var(--green-primary);
+            color: white;
+        }
+
+        #chart {
+            width: 100%;
+            height: 400px;
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 16px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .stat-card .value {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .stat-card .label {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Tabs Section */
+        .tabs-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+        }
+
+        .tabs-header {
+            display: flex;
+            border-bottom: 1px solid var(--border-color);
+            padding: 0 20px;
+        }
+
+        .tab-btn {
+            padding: 16px 20px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-muted);
+            cursor: pointer;
+            border: none;
+            background: none;
+            position: relative;
+            transition: color 0.2s;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-primary);
+        }
+
+        .tab-btn.active {
+            color: var(--green-primary);
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--green-primary);
+        }
+
+        .tab-content {
+            padding: 20px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        /* Trades Table */
+        .trades-table {
+            width: 100%;
+        }
+
+        .trades-table th {
+            text-align: left;
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 0 0 12px;
+        }
+
+        .trades-table td {
+            padding: 12px 0;
+            font-size: 13px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .trade-type {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .trade-type.buy {
+            background: rgba(34, 197, 94, 0.1);
+            color: var(--green-primary);
+        }
+
+        .trade-type.sell {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--red);
+        }
+
+        .wallet-address {
+            color: var(--text-secondary);
+            font-family: monospace;
+        }
+
+        /* Comments */
+        .comment {
+            display: flex;
+            gap: 12px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .comment:last-child {
+            border-bottom: none;
+        }
+
+        .comment-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #6366F1, #8B5CF6);
+            flex-shrink: 0;
+        }
+
+        .comment-content {
+            flex: 1;
+        }
+
+        .comment-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .comment-author {
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .comment-time {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .comment-text {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .comment-input {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .comment-input input {
+            flex: 1;
+            padding: 12px 16px;
+            background: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-size: 14px;
+        }
+
+        .comment-input input:focus {
+            outline: none;
+            border-color: var(--green-primary);
+        }
+
+        /* Holders */
+        .holder-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .holder-item:last-child {
+            border-bottom: none;
+        }
+
+        .holder-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .holder-rank {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: var(--bg-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .holder-rank.top {
+            background: rgba(234, 179, 8, 0.2);
+            color: #EAB308;
+        }
+
+        .holder-address {
+            font-family: monospace;
+            font-size: 13px;
+        }
+
+        .holder-badge {
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 4px;
+            background: rgba(34, 197, 94, 0.1);
+            color: var(--green-primary);
+            margin-left: 8px;
+        }
+
+        .holder-right {
+            text-align: right;
+        }
+
+        .holder-amount {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .holder-percent {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* Right Panel - Trade */
+        .right-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .trade-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 20px;
+        }
+
+        .trade-tabs {
+            display: flex;
+            background: var(--bg-dark);
+            border-radius: 10px;
+            padding: 4px;
+            margin-bottom: 20px;
+        }
+
+        .trade-tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            background: none;
+            color: var(--text-secondary);
+        }
+
+        .trade-tab.active.buy {
+            background: var(--green-primary);
+            color: white;
+        }
+
+        .trade-tab.active.sell {
+            background: var(--red);
+            color: white;
+        }
+
+        .trade-input-group {
+            margin-bottom: 16px;
+        }
+
+        .trade-input-group label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .trade-input-group label span {
+            color: var(--text-secondary);
+        }
+
+        .trade-input {
+            display: flex;
+            align-items: center;
+            background: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 4px;
+        }
+
+        .trade-input input {
+            flex: 1;
+            padding: 12px;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .trade-input input:focus {
+            outline: none;
+        }
+
+        .trade-input .currency {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px;
+            background: var(--bg-card);
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .trade-input .currency img {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+        }
+
+        .quick-amounts {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .quick-amount {
+            flex: 1;
+            padding: 10px;
+            background: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-secondary);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .quick-amount:hover {
+            border-color: var(--green-primary);
+            color: var(--green-primary);
+        }
+
+        .trade-info {
+            padding: 16px;
+            background: var(--bg-dark);
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .trade-info-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            padding: 8px 0;
+        }
+
+        .trade-info-row .label {
+            color: var(--text-muted);
+        }
+
+        .trade-info-row .value {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .trade-btn {
+            width: 100%;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .trade-btn.buy {
+            background: linear-gradient(135deg, var(--green-primary), var(--green-dark));
+            color: white;
+            box-shadow: 0 0 30px var(--green-glow);
+        }
+
+        .trade-btn.sell {
+            background: linear-gradient(135deg, var(--red), var(--red-dark));
+            color: white;
+        }
+
+        .trade-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Bonding Curve Card */
+        .curve-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 20px;
+        }
+
+        .curve-card h3 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .curve-progress {
+            height: 12px;
+            background: var(--bg-dark);
+            border-radius: 6px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .curve-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--green-primary), var(--green-light));
+            border-radius: 6px;
+            transition: width 0.5s ease;
+        }
+
+        .curve-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+        }
+
+        .curve-stats .current {
+            color: var(--green-primary);
+            font-weight: 600;
+        }
+
+        .curve-stats .target {
+            color: var(--text-muted);
+        }
+
+        .curve-info {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-color);
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Live Feed */
+        .live-feed {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 16px;
+        }
+
+        .live-feed h3 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .live-feed h3::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--green-primary);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.9); }
+        }
+
+        .feed-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 13px;
+        }
+
+        .feed-item:last-child {
+            border-bottom: none;
+        }
+
+        .feed-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .feed-icon.buy {
+            background: rgba(34, 197, 94, 0.1);
+        }
+
+        .feed-icon.sell {
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .feed-icon.create {
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .feed-text {
+            flex: 1;
+            color: var(--text-secondary);
+        }
+
+        .feed-text strong {
+            color: var(--text-primary);
+        }
+
+        .feed-time {
+            color: var(--text-muted);
+            font-size: 11px;
+        }
+
+        /* Token Grid Page */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Home Page */
+        .hero {
+            text-align: center;
+            padding: 60px 0 40px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            border-radius: 100px;
+            font-size: 14px;
+            color: var(--green-primary);
+            margin-bottom: 20px;
+        }
+
+        .hero-badge::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--green-primary);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 6vw, 64px);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            letter-spacing: -2px;
+        }
+
+        .hero h1 .gradient {
+            background: linear-gradient(135deg, var(--green-primary), var(--green-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--text-secondary);
+            max-width: 500px;
+            margin: 0 auto 32px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        /* Token Grid */
+        .section {
+            padding: 40px 0;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 6px;
+        }
+
+        .filter-tab {
+            padding: 8px 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-secondary);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-tab:hover, .filter-tab.active {
+            background: var(--green-primary);
+            border-color: var(--green-primary);
+            color: white;
+        }
+
+        .token-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 16px;
+        }
+
+        .token-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .token-card:hover {
+            border-color: var(--green-primary);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .token-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .token-card-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--green-primary), var(--green-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .token-card-info h3 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .token-card-info p {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .token-card-badge {
+            margin-left: auto;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .token-card-badge.up {
+            background: rgba(34, 197, 94, 0.1);
+            color: var(--green-primary);
+        }
+
+        .token-card-badge.down {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--red);
+        }
+
+        .token-card-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .token-card-stat {
+            text-align: center;
+        }
+
+        .token-card-stat .value {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .token-card-stat .label {
+            font-size: 10px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .token-card-progress {
+            margin-top: 14px;
+            height: 5px;
+            background: var(--border-color);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .token-card-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--green-primary), var(--green-light));
+            border-radius: 3px;
+        }
+
+        /* Modals */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 28px;
+            width: 100%;
+            max-width: 440px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .modal-header h2 {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .modal-close {
+            width: 36px;
+            height: 36px;
+            background: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--text-secondary);
+            font-size: 18px;
+        }
+
+        .modal-close:hover {
+            border-color: var(--green-primary);
+            color: var(--green-primary);
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px 14px;
+            background: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--green-primary);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .upload-area {
+            border: 2px dashed var(--border-color);
+            border-radius: 12px;
+            padding: 28px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .upload-area:hover {
+            border-color: var(--green-primary);
+            background: rgba(34, 197, 94, 0.05);
+        }
+
+        .upload-area p {
+            color: var(--text-muted);
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .wallet-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .wallet-option {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px;
+            background: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .wallet-option:hover {
+            border-color: var(--green-primary);
+            background: rgba(34, 197, 94, 0.05);
+        }
+
+        .wallet-option img {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+        }
+
+        .wallet-option span {
+            font-weight: 500;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-center, .search-bar {
+                display: none;
+            }
+
+            .main-content {
+                padding: 16px;
+            }
+
+            .stats-bar {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .token-header-bar {
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .token-header-right {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+    
+    <!-- Navigation -->
+    <nav>
+        <div class="logo" onclick="showPage('home')">
+            <img src="assets/logo.png" alt="bullpen.fun">
+            <span>bullpen.fun</span>
+        </div>
+        
+        <div class="nav-center">
+            <button class="nav-tab active" onclick="showPage('home')">Explore</button>
+            <button class="nav-tab" onclick="showPage('create')">Create</button>
+            <button class="nav-tab">Leaderboard</button>
+        </div>
+        
+        <div class="nav-right">
+            <div class="search-bar">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.3-4.3"></path>
+                </svg>
+                <input type="text" placeholder="Search tokens...">
+            </div>
+            <button class="btn btn-primary" id="connectWalletBtn" onclick="openWalletModal()">
+                Connect Wallet
+            </button>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div class="page active" id="homePage">
+        <div class="container">
+            <section class="hero">
+                <div class="hero-badge">Live on Solana</div>
+                <h1>Launch your <span class="gradient">meme coin</span><br>in seconds</h1>
+                <p>Create and trade meme coins instantly. Fair launch. No presale. Rug-proof.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="openCreateModal()">🚀 Launch Token</button>
+                    <button class="btn btn-secondary" onclick="scrollToTokens()">Explore Tokens</button>
+                </div>
+            </section>
+
+            <section class="section" id="tokensSection">
+                <div class="section-header">
+                    <h2 class="section-title">🔥 Trending Tokens</h2>
+                    <div class="filter-tabs">
+                        <button class="filter-tab active">Trending</button>
+                        <button class="filter-tab">New</button>
+                        <button class="filter-tab">Top Gainers</button>
+                        <button class="filter-tab">Graduating</button>
+                    </div>
+                </div>
+                
+                <div class="token-grid" id="tokenGrid"></div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Token Detail Page -->
+    <div class="page" id="tokenPage">
+        <div class="container-wide">
+            <div class="main-content">
+                <div class="left-panel">
+                    <!-- Token Header -->
+                    <div class="token-header-bar">
+                        <div class="token-header-left">
+                            <div class="token-avatar-lg" id="tokenDetailAvatar">🐕</div>
+                            <div class="token-title">
+                                <h1>
+                                    <span id="tokenDetailName">DogWifHat</span>
+                                    <span class="ticker" id="tokenDetailTicker">$WIF</span>
+                                    <div class="badges">
+                                        <span class="badge badge-king">👑 King</span>
+                                    </div>
+                                </h1>
+                                <div class="token-meta">
+                                    <span>Created by <a href="#" style="color: var(--green-primary)">7xK3...9fR2</a></span>
+                                    <span>•</span>
+                                    <span>2 hours ago</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="token-header-right">
+                            <div class="price-display">
+                                <div class="price" id="tokenDetailPrice">$0.00042069</div>
+                                <div class="change up" id="tokenDetailChange">+142.5% (24h)</div>
+                            </div>
+                            <div class="token-socials">
+                                <button class="social-btn">𝕏</button>
+                                <button class="social-btn">✈</button>
+                                <button class="social-btn">🌐</button>
+                                <button class="social-btn">📋</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chart -->
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <div class="chart-tabs">
+                                <button class="chart-tab active">Price</button>
+                                <button class="chart-tab">Depth</button>
+                            </div>
+                            <div class="chart-timeframes">
+                                <button class="timeframe-btn">1m</button>
+                                <button class="timeframe-btn active">5m</button>
+                                <button class="timeframe-btn">15m</button>
+                                <button class="timeframe-btn">1h</button>
+                                <button class="timeframe-btn">4h</button>
+                                <button class="timeframe-btn">1D</button>
+                            </div>
+                        </div>
+                        <div id="chart"></div>
+                    </div>
+
+                    <!-- Stats Bar -->
+                    <div class="stats-bar">
+                        <div class="stat-card">
+                            <div class="value" id="statMcap">$420.69K</div>
+                            <div class="label">Market Cap</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="value" id="statVolume">$89.2K</div>
+                            <div class="label">24h Volume</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="value" id="statHolders">2,847</div>
+                            <div class="label">Holders</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="value" id="statTxns">12,493</div>
+                            <div class="label">Transactions</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="value" id="statLiquidity">$45.2K</div>
+                            <div class="label">Liquidity</div>
+                        </div>
+                    </div>
+
+                    <!-- Tabs Section -->
+                    <div class="tabs-section">
+                        <div class="tabs-header">
+                            <button class="tab-btn active" onclick="showTab('trades')">Trades</button>
+                            <button class="tab-btn" onclick="showTab('comments')">Comments (24)</button>
+                            <button class="tab-btn" onclick="showTab('holders')">Holders</button>
+                        </div>
+                        
+                        <div class="tab-content" id="tradesTab">
+                            <table class="trades-table">
+                                <thead>
+                                    <tr>
+                                        <th>Type</th>
+                                        <th>Amount</th>
+                                        <th>Price</th>
+                                        <th>Total</th>
+                                        <th>Wallet</th>
+                                        <th>Time</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tradesBody"></tbody>
+                            </table>
+                        </div>
+
+                        <div class="tab-content" id="commentsTab" style="display: none;">
+                            <div id="commentsList"></div>
+                            <div class="comment-input">
+                                <input type="text" placeholder="Add a comment...">
+                                <button class="btn btn-primary">Post</button>
+                            </div>
+                        </div>
+
+                        <div class="tab-content" id="holdersTab" style="display: none;">
+                            <div id="holdersList"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="right-panel">
+                    <!-- Trade Card -->
+                    <div class="trade-card">
+                        <div class="trade-tabs">
+                            <button class="trade-tab active buy" onclick="setTradeMode('buy')">Buy</button>
+                            <button class="trade-tab sell" onclick="setTradeMode('sell')">Sell</button>
+                        </div>
+
+                        <div class="trade-input-group">
+                            <label>
+                                You Pay
+                                <span>Balance: 4.20 SOL</span>
+                            </label>
+                            <div class="trade-input">
+                                <input type="number" placeholder="0.0" id="tradeAmount">
+                                <div class="currency">
+                                    <img src="https://raw.githubusercontent.com/solana-labs/token-list/main/assets/mainnet/So11111111111111111111111111111111111111112/logo.png" alt="SOL">
+                                    SOL
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="quick-amounts">
+                            <button class="quick-amount" onclick="setAmount(0.1)">0.1</button>
+                            <button class="quick-amount" onclick="setAmount(0.5)">0.5</button>
+                            <button class="quick-amount" onclick="setAmount(1)">1</button>
+                            <button class="quick-amount" onclick="setAmount(5)">5</button>
+                        </div>
+
+                        <div class="trade-input-group">
+                            <label>You Receive</label>
+                            <div class="trade-input">
+                                <input type="text" placeholder="0.0" readonly id="receiveAmount">
+                                <div class="currency">
+                                    <div style="width: 24px; height: 24px; border-radius: 50%; background: linear-gradient(135deg, var(--green-primary), var(--green-dark)); display: flex; align-items: center; justify-content: center; font-size: 12px;">🐕</div>
+                                    WIF
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="trade-info">
+                            <div class="trade-info-row">
+                                <span class="label">Price Impact</span>
+                                <span class="value" style="color: var(--green-primary)">< 0.1%</span>
+                            </div>
+                            <div class="trade-info-row">
+                                <span class="label">Slippage</span>
+                                <span class="value">1%</span>
+                            </div>
+                            <div class="trade-info-row">
+                                <span class="label">Fee (1%)</span>
+                                <span class="value">0.01 SOL</span>
+                            </div>
+                        </div>
+
+                        <button class="trade-btn buy" id="tradeBtn">Buy $WIF</button>
+                    </div>
+
+                    <!-- Bonding Curve -->
+                    <div class="curve-card">
+                        <h3>📈 Bonding Curve Progress</h3>
+                        <div class="curve-progress">
+                            <div class="curve-fill" style="width: 72%"></div>
+                        </div>
+                        <div class="curve-stats">
+                            <span class="current">$49,500 raised</span>
+                            <span class="target">$69,000 target</span>
+                        </div>
+                        <div class="curve-info">
+                            When the market cap reaches $69,000, liquidity will be deposited to Raydium and burned. The token will then be freely tradeable.
+                        </div>
+                    </div>
+
+                    <!-- Live Feed -->
+                    <div class="live-feed">
+                        <h3>Live Activity</h3>
+                        <div id="liveFeed"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wallet Modal -->
+    <div class="modal-overlay" id="walletModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Connect Wallet</h2>
+                <button class="modal-close" onclick="closeWalletModal()">×</button>
+            </div>
+            <div class="wallet-options">
+                <div class="wallet-option" onclick="connectWallet('phantom')">
+                    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect fill='%23AB9FF2' width='40' height='40' rx='8'/><text x='20' y='26' text-anchor='middle' fill='white' font-size='18'>👻</text></svg>" alt="Phantom">
+                    <span>Phantom</span>
+                </div>
+                <div class="wallet-option" onclick="connectWallet('solflare')">
+                    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect fill='%23FC7227' width='40' height='40' rx='8'/><text x='20' y='26' text-anchor='middle' fill='white' font-size='18'>☀</text></svg>" alt="Solflare">
+                    <span>Solflare</span>
+                </div>
+                <div class="wallet-option" onclick="connectWallet('backpack')">
+                    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect fill='%23E33E3F' width='40' height='40' rx='8'/><text x='20' y='26' text-anchor='middle' fill='white' font-size='18'>🎒</text></svg>" alt="Backpack">
+                    <span>Backpack</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Modal -->
+    <div class="modal-overlay" id="createModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>🚀 Create Token</h2>
+                <button class="modal-close" onclick="closeCreateModal()">×</button>
+            </div>
+            <form onsubmit="createToken(event)">
+                <div class="form-group">
+                    <label>Token Name *</label>
+                    <input type="text" placeholder="e.g., DogWifHat" required>
+                </div>
+                <div class="form-group">
+                    <label>Ticker Symbol *</label>
+                    <input type="text" placeholder="e.g., $WIF" maxlength="10" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea placeholder="Tell the world about your token..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Token Image</label>
+                    <div class="upload-area">
+                        <div style="font-size: 32px; margin-bottom: 8px;">📷</div>
+                        <p>Click to upload or drag & drop</p>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Twitter (optional)</label>
+                    <input type="text" placeholder="https://twitter.com/yourtoken">
+                </div>
+                <div class="form-group">
+                    <label>Telegram (optional)</label>
+                    <input type="text" placeholder="https://t.me/yourtoken">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px;">
+                    🚀 Create Token (0.02 SOL)
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Token data
+        const tokens = [
+            { id: 1, name: 'DogWifHat', ticker: '$WIF', emoji: '🐕', mcap: '420.69K', volume: '89.2K', holders: 2847, progress: 87, change: '+142%', up: true },
+            { id: 2, name: 'CatInBox', ticker: '$CIB', emoji: '📦', mcap: '156.3K', volume: '34.1K', holders: 1293, progress: 62, change: '+89%', up: true },
+            { id: 3, name: 'PepeFrog', ticker: '$PEPE', emoji: '🐸', mcap: '98.7K', volume: '21.5K', holders: 892, progress: 45, change: '+67%', up: true },
+            { id: 4, name: 'RocketMoon', ticker: '$MOON', emoji: '🚀', mcap: '74.2K', volume: '15.8K', holders: 634, progress: 38, change: '+234%', up: true },
+            { id: 5, name: 'DiamondHands', ticker: '$DIAM', emoji: '💎', mcap: '52.1K', volume: '11.2K', holders: 421, progress: 28, change: '-12%', up: false },
+            { id: 6, name: 'BullRun', ticker: '$BULL', emoji: '🐂', mcap: '41.8K', volume: '8.9K', holders: 312, progress: 22, change: '+78%', up: true },
+            { id: 7, name: 'SolanaMonke', ticker: '$MONKE', emoji: '🐒', mcap: '38.5K', volume: '7.2K', holders: 287, progress: 19, change: '+45%', up: true },
+            { id: 8, name: 'GigaChad', ticker: '$GIGA', emoji: '💪', mcap: '31.2K', volume: '5.8K', holders: 198, progress: 15, change: '-5%', up: false },
+        ];
+
+        const trades = [
+            { type: 'buy', amount: '2.5M', price: '$0.00042', total: '1.05 SOL', wallet: '7xK3...9fR2', time: '2s ago' },
+            { type: 'sell', amount: '850K', price: '$0.00041', total: '0.35 SOL', wallet: '3mPq...8yT1', time: '15s ago' },
+            { type: 'buy', amount: '5.2M', price: '$0.00041', total: '2.13 SOL', wallet: '9nLw...2kF5', time: '28s ago' },
+            { type: 'buy', amount: '1.8M', price: '$0.00040', total: '0.72 SOL', wallet: '4xRt...7pQ3', time: '45s ago' },
+            { type: 'sell', amount: '3.1M', price: '$0.00039', total: '1.21 SOL', wallet: '6kYz...1nM8', time: '1m ago' },
+            { type: 'buy', amount: '12M', price: '$0.00038', total: '4.56 SOL', wallet: '2wHj...5vB9', time: '2m ago' },
+        ];
+
+        const comments = [
+            { author: '7xK3...9fR2', text: 'LFG! 🚀🚀🚀 This is going to the moon!', time: '5m ago', color: '#6366F1' },
+            { author: 'DegenKing', text: 'Just aped in with 10 SOL. Dev is based.', time: '12m ago', color: '#EC4899' },
+            { author: '3mPq...8yT1', text: 'Chart looking bullish af', time: '18m ago', color: '#F59E0B' },
+            { author: 'SolanaWhale', text: 'Community is growing fast 📈', time: '25m ago', color: '#10B981' },
+        ];
+
+        const holders = [
+            { rank: 1, address: '7xK3...9fR2', amount: '125.4M', percent: '12.5%', badge: 'Dev' },
+            { rank: 2, address: 'Raydium LP', amount: '100M', percent: '10.0%', badge: 'LP' },
+            { rank: 3, address: '3mPq...8yT1', amount: '45.2M', percent: '4.5%', badge: null },
+            { rank: 4, address: '9nLw...2kF5', amount: '38.7M', percent: '3.9%', badge: null },
+            { rank: 5, address: '4xRt...7pQ3', amount: '31.1M', percent: '3.1%', badge: null },
+        ];
+
+        const liveFeedData = [
+            { type: 'buy', text: '<strong>7xK3</strong> bought <strong>2.5M WIF</strong>', time: '2s' },
+            { type: 'sell', text: '<strong>3mPq</strong> sold <strong>850K WIF</strong>', time: '15s' },
+            { type: 'buy', text: '<strong>9nLw</strong> bought <strong>5.2M WIF</strong>', time: '28s' },
+            { type: 'create', text: '<strong>New token</strong> PEPE2 created', time: '1m' },
+            { type: 'buy', text: '<strong>4xRt</strong> bought <strong>1.8M WIF</strong>', time: '2m' },
+        ];
+
+        // Render functions
+        function renderTokenGrid() {
+            const grid = document.getElementById('tokenGrid');
+            grid.innerHTML = tokens.map(token => `
+                <div class="token-card" onclick="openToken(${token.id})">
+                    <div class="token-card-header">
+                        <div class="token-card-avatar">${token.emoji}</div>
+                        <div class="token-card-info">
+                            <h3>${token.name}</h3>
+                            <p>${token.ticker}</p>
+                        </div>
+                        <span class="token-card-badge ${token.up ? 'up' : 'down'}">${token.change}</span>
+                    </div>
+                    <div class="token-card-stats">
+                        <div class="token-card-stat">
+                            <div class="value">$${token.mcap}</div>
+                            <div class="label">MCap</div>
+                        </div>
+                        <div class="token-card-stat">
+                            <div class="value">$${token.volume}</div>
+                            <div class="label">Volume</div>
+                        </div>
+                        <div class="token-card-stat">
+                            <div class="value">${token.holders.toLocaleString()}</div>
+                            <div class="label">Holders</div>
+                        </div>
+                    </div>
+                    <div class="token-card-progress">
+                        <div class="token-card-progress-fill" style="width: ${token.progress}%"></div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderTrades() {
+            document.getElementById('tradesBody').innerHTML = trades.map(t => `
+                <tr>
+                    <td><span class="trade-type ${t.type}">${t.type === 'buy' ? '🟢 Buy' : '🔴 Sell'}</span></td>
+                    <td>${t.amount}</td>
+                    <td>${t.price}</td>
+                    <td>${t.total}</td>
+                    <td><span class="wallet-address">${t.wallet}</span></td>
+                    <td style="color: var(--text-muted)">${t.time}</td>
+                </tr>
+            `).join('');
+        }
+
+        function renderComments() {
+            document.getElementById('commentsList').innerHTML = comments.map(c => `
+                <div class="comment">
+                    <div class="comment-avatar" style="background: linear-gradient(135deg, ${c.color}, ${c.color}88)"></div>
+                    <div class="comment-content">
+                        <div class="comment-header">
+                            <span class="comment-author">${c.author}</span>
+                            <span class="comment-time">${c.time}</span>
+                        </div>
+                        <div class="comment-text">${c.text}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderHolders() {
+            document.getElementById('holdersList').innerHTML = holders.map(h => `
+                <div class="holder-item">
+                    <div class="holder-left">
+                        <div class="holder-rank ${h.rank <= 3 ? 'top' : ''}">${h.rank}</div>
+                        <span class="holder-address">${h.address}</span>
+                        ${h.badge ? `<span class="holder-badge">${h.badge}</span>` : ''}
+                    </div>
+                    <div class="holder-right">
+                        <div class="holder-amount">${h.amount}</div>
+                        <div class="holder-percent">${h.percent}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderLiveFeed() {
+            document.getElementById('liveFeed').innerHTML = liveFeedData.map(f => `
+                <div class="feed-item">
+                    <div class="feed-icon ${f.type}">${f.type === 'buy' ? '🟢' : f.type === 'sell' ? '🔴' : '✨'}</div>
+                    <div class="feed-text">${f.text}</div>
+                    <div class="feed-time">${f.time}</div>
+                </div>
+            `).join('');
+        }
+
+        // Chart
+        let chart;
+        function initChart() {
+            const chartContainer = document.getElementById('chart');
+            if (!chartContainer || chart) return;
+            
+            chart = LightweightCharts.createChart(chartContainer, {
+                layout: {
+                    background: { type: 'solid', color: '#141414' },
+                    textColor: '#a3a3a3',
+                },
+                grid: {
+                    vertLines: { color: '#262626' },
+                    horzLines: { color: '#262626' },
+                },
+                crosshair: {
+                    mode: LightweightCharts.CrosshairMode.Normal,
+                },
+                rightPriceScale: {
+                    borderColor: '#262626',
+                },
+                timeScale: {
+                    borderColor: '#262626',
+                    timeVisible: true,
+                },
+                handleScroll: { vertTouchDrag: false },
+            });
+
+            const candlestickSeries = chart.addCandlestickSeries({
+                upColor: '#22C55E',
+                downColor: '#EF4444',
+                borderUpColor: '#22C55E',
+                borderDownColor: '#EF4444',
+                wickUpColor: '#22C55E',
+                wickDownColor: '#EF4444',
+            });
+
+            // Generate sample data
+            const data = generateCandleData();
+            candlestickSeries.setData(data);
+            chart.timeScale().fitContent();
+        }
+
+        function generateCandleData() {
+            const data = [];
+            let basePrice = 0.00035;
+            const now = Math.floor(Date.now() / 1000);
+            
+            for (let i = 100; i >= 0; i--) {
+                const time = now - i * 300; // 5 min candles
+                const volatility = 0.1;
+                const trend = (100 - i) * 0.000001;
+                
+                const open = basePrice + trend;
+                const change = (Math.random() - 0.45) * volatility * basePrice;
+                const close = open + change;
+                const high = Math.max(open, close) * (1 + Math.random() * 0.02);
+                const low = Math.min(open, close) * (1 - Math.random() * 0.02);
+                
+                data.push({ time, open, high, low, close });
+                basePrice = close;
+            }
+            return data;
+        }
+
+        // Page navigation
+        function showPage(page) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            
+            if (page === 'home') {
+                document.getElementById('homePage').classList.add('active');
+                document.querySelector('.nav-tab:first-child').classList.add('active');
+            } else if (page === 'token') {
+                document.getElementById('tokenPage').classList.add('active');
+                setTimeout(initChart, 100);
+            } else if (page === 'create') {
+                document.getElementById('homePage').classList.add('active');
+                openCreateModal();
+            }
+        }
+
+        function openToken(id) {
+            const token = tokens.find(t => t.id === id);
+            if (token) {
+                document.getElementById('tokenDetailAvatar').textContent = token.emoji;
+                document.getElementById('tokenDetailName').textContent = token.name;
+                document.getElementById('tokenDetailTicker').textContent = token.ticker;
+                showPage('token');
+                renderTrades();
+                renderComments();
+                renderHolders();
+                renderLiveFeed();
+            }
+        }
+
+        function scrollToTokens() {
+            document.getElementById('tokensSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Tabs
+        function showTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.style.display = 'none');
+            
+            event.target.classList.add('active');
+            document.getElementById(tab + 'Tab').style.display = 'block';
+        }
+
+        // Trade mode
+        let tradeMode = 'buy';
+        function setTradeMode(mode) {
+            tradeMode = mode;
+            document.querySelectorAll('.trade-tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            const btn = document.getElementById('tradeBtn');
+            btn.className = 'trade-btn ' + mode;
+            btn.textContent = mode === 'buy' ? 'Buy $WIF' : 'Sell $WIF';
+        }
+
+        function setAmount(amount) {
+            document.getElementById('tradeAmount').value = amount;
+            document.getElementById('receiveAmount').value = (amount * 2380952).toLocaleString();
+        }
+
+        // Modals
+        function openWalletModal() {
+            document.getElementById('walletModal').classList.add('active');
+        }
+
+        function closeWalletModal() {
+            document.getElementById('walletModal').classList.remove('active');
+        }
+
+        function openCreateModal() {
+            document.getElementById('createModal').classList.add('active');
+        }
+
+        function closeCreateModal() {
+            document.getElementById('createModal').classList.remove('active');
+        }
+
+        async function connectWallet(type) {
+            if (type === 'phantom' && window.solana?.isPhantom) {
+                try {
+                    const resp = await window.solana.connect();
+                    const addr = resp.publicKey.toString();
+                    document.getElementById('connectWalletBtn').innerHTML = `
+                        <div class="wallet-btn">
+                            <div class="avatar"></div>
+                            ${addr.slice(0, 4)}...${addr.slice(-4)}
+                        </div>
+                    `;
+                    closeWalletModal();
+                } catch (e) { console.error(e); }
+            } else {
+                alert(`Please install ${type} wallet extension`);
+            }
+        }
+
+        function createToken(e) {
+            e.preventDefault();
+            alert('Connect your wallet first!');
+            closeCreateModal();
+            openWalletModal();
+        }
+
+        // Close modals on overlay click
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', e => {
+                if (e.target === overlay) overlay.classList.remove('active');
+            });
+        });
+
+        // Filter tabs
+        document.querySelectorAll('.filter-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+            });
+        });
+
+        // Timeframe buttons
+        document.querySelectorAll('.timeframe-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.timeframe-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            });
+        });
+
+        // Init
+        renderTokenGrid();
+    </script>
+</body>
+</html>
